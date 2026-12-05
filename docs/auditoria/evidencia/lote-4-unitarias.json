@@ -1,0 +1,107 @@
+{
+  "source": "app\\build\\test-results\\testDebugUnitTest",
+  "suites": [
+    {
+      "name": "[paquete anterior].AlertLogicTest",
+      "tests": "22",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.159Z"
+    },
+    {
+      "name": "[paquete anterior].AuthInputPolicyTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.380Z"
+    },
+    {
+      "name": "[paquete anterior].CameraPairingPolicyTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.393Z"
+    },
+    {
+      "name": "[paquete anterior].CareFeaturesPolicyTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.419Z"
+    },
+    {
+      "name": "[paquete anterior].MedicationLabelCloudTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.431Z"
+    },
+    {
+      "name": "[paquete anterior].MedicationLabelParserTest",
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.600Z"
+    },
+    {
+      "name": "[paquete anterior].MedicationSchedulePolicyTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.749Z"
+    },
+    {
+      "name": "[paquete anterior].ProfileSyncPolicyTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.859Z"
+    },
+    {
+      "name": "[paquete anterior].RealtimeLifecycleTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.870Z"
+    },
+    {
+      "name": "[paquete anterior].SmsPermissionPolicyTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.905Z"
+    },
+    {
+      "name": "[paquete anterior].SyncSafetyTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.915Z"
+    },
+    {
+      "name": "[paquete anterior].[marca anterior]NavigationPolicyTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:22:41.941Z"
+    }
+  ],
+  "totals": {
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

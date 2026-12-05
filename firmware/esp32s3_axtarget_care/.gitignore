@@ -1,0 +1,11 @@
+# Generado por idf.py
+sdkconfig
+sdkconfig.old
+build/
+managed_components/
+
+# Certificado autofirmado de cada unidad (se regenera al compilar)
+components/axt_net/certs/*.pem
+
+# Modelo de voz entrenado con voces reales (datos sensibles; usar data/README.md)
+data/voice_model.bin

@@ -1,0 +1,46 @@
+%%{init: {'theme':'base','themeVariables': {'fontFamily':'Inter, Arial','primaryColor':'#132238','primaryTextColor':'#F8FBFF','primaryBorderColor':'#38BDF8','lineColor':'#6B7F95','edgeLabelBackground':'#F6F9FC','secondaryColor':'#E6FFFA','tertiaryColor':'#FFF7ED','background':'#F6F9FC'},'flowchart': {'curve':'basis','htmlLabels':true}}}%%
+flowchart TB
+    subgraph LOCAL["🧠 Inteligencia local · sin Internet"]
+        direction LR
+        VITAL["MAX30102<br/><b>Señal PPG</b><br/>pulso · SpO₂ · calidad"]
+        MOTION["QMI8658<br/><b>IMU</b><br/>aceleración · giro"]
+        FALL["Detector de caídas<br/><b>máquina de estados</b><br/>libre → impacto → quietud → postura"]
+        MIC["Micrófono I²S<br/><b>audio 16 kHz</b><br/>VAD"]
+        MFCC["MFCC<br/><b>130 características</b><br/>26 filtros mel · 13 coef. · 10 bloques"]
+        MLP["MLP int8<br/><b>130 → 32 → 3</b><br/>votación 2 de 3"]
+        RULES["Políticas de seguridad<br/><b>umbral · temporización · ACK</b>"]
+        UI["LVGL + audio local<br/><b>pantalla de alerta</b><br/>cuenta regresiva 20 s"]
+        VITAL --> RULES
+        MOTION --> FALL --> RULES
+        MIC --> MFCC --> MLP --> RULES
+        RULES --> UI
+    end
+
+    subgraph APP["📱 Android · AxTarget Care"]
+        BLE["BLE protocol<br/>vitales · eventos · configuración"]
+        GUARD["GuardianMonitorService<br/><b>alerta local</b><br/>SMS / llamada según permisos"]
+        OCR["ML Kit OCR<br/><b>medicamentos y recetas</b><br/>procesamiento en el teléfono"]
+        SYNC["SupabaseSyncJobService<br/><b>cola durable</b><br/>reintento con red"]
+        BLE --> GUARD
+        OCR --> SYNC
+    end
+
+    CLOUD[("☁ Supabase<br/>Auth · RLS · Realtime<br/>solo datos autorizados")]
+    CARE["👥 Vista cuidador/a"]
+    RULES -->|"BLE cifrado<br/>solo cuando se conecta"| BLE
+    GUARD -->|"eventos y estado técnico"| SYNC
+    SYNC <-->|"Internet opcional"| CLOUD
+    CLOUD --> CARE
+
+    classDef model fill:#132238,stroke:#38BDF8,color:#F8FBFF,stroke-width:2px;
+    classDef signal fill:#FFF7ED,stroke:#FB923C,color:#431407;
+    classDef logic fill:#E6FFFA,stroke:#0F766E,color:#123047;
+    classDef app fill:#EEF2FF,stroke:#6366F1,color:#1E1B4B,stroke-width:2px;
+    classDef cloud fill:#E8F5F2,stroke:#0F766E,color:#123047,stroke-width:2px;
+    classDef person fill:#123047,stroke:#2DD4BF,color:#F8FBFF,stroke-width:2px;
+    class VITAL,MOTION,MIC signal;
+    class MFCC,MLP model;
+    class FALL,RULES,UI logic;
+    class BLE,GUARD,OCR,SYNC app;
+    class CLOUD cloud;
+    class CARE person;

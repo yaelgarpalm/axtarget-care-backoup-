@@ -1,0 +1,27 @@
+{
+  "source": "app\\build\\outputs\\androidTest-results\\connected\\debug",
+  "suites": [
+    {
+      "name": "[paquete anterior].MedicationDatabaseTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T05:47:44"
+    },
+    {
+      "name": "[paquete anterior].CareFeaturePersistenceTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T05:47:44"
+    }
+  ],
+  "totals": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

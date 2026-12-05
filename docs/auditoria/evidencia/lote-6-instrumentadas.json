@@ -1,0 +1,59 @@
+{
+  "source": "app/build/outputs/androidTest-results/connected/debug",
+  "suites": [
+    {
+      "name": "[paquete anterior].MedicationHttpContractTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:49:43"
+    },
+    {
+      "name": "[paquete anterior].MedicationAuthorizationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:49:43"
+    },
+    {
+      "name": "[paquete anterior].AccountStorageTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:49:43"
+    },
+    {
+      "name": "[paquete anterior].ProfileIsolationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:49:43"
+    },
+    {
+      "name": "[paquete anterior].MedicationDatabaseTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:49:43"
+    },
+    {
+      "name": "[paquete anterior].CareFeaturePersistenceTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-11-02T13:49:43"
+    }
+  ],
+  "totals": {
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

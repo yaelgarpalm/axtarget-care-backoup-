@@ -1,0 +1,33 @@
+%%{init: {'theme':'base','themeVariables': {'fontFamily':'Inter, Arial','primaryColor':'#123047','primaryTextColor':'#F8FBFF','primaryBorderColor':'#2DD4BF','lineColor':'#5B7791','edgeLabelBackground':'#F5F9FC','secondaryColor':'#E8F5F2','tertiaryColor':'#FFF4E5','background':'#F5F9FC'},'flowchart': {'curve':'basis','htmlLabels':true}}}%%
+flowchart LR
+    PHONE["📱 Android<br/><b>AxTarget Care</b><br/>BLE · HTTPS local · Supabase"]
+    UNO["Arduino UNO Q<br/><b>Flujo heredado</b><br/>BLE / Wi‑Fi local"]
+    S3["⌚ Waveshare ESP32‑S3<br/><b>AxTarget S3</b><br/>LVGL · BLE · Wi‑Fi"]
+    LCD["Pantalla táctil<br/>412×412 · LVGL"]
+    SENS["Sensores locales<br/>MAX30102 · QMI8658<br/>Batería · RTC"]
+    AUDIO["Voz local<br/>Micrófono I²S<br/>PCM5101 / alerta"]
+    AP["Wi‑Fi AP/STA<br/>HTTPS :8081<br/>mDNS · pinning"]
+    CLOUD[("☁ Supabase<br/>Auth · sincronización<br/>RLS · Realtime")]
+    CARE["👥 Cuidador/a<br/>otro teléfono Android"]
+
+    PHONE <-->|"BLE seleccionado por la persona<br/>estado · vitales · eventos · ACK · configuración"| S3
+    PHONE <-->|"BLE heredado<br/>sin cambios"| UNO
+    S3 --> LCD
+    SENS --> S3
+    AUDIO --> S3
+    PHONE <-->|"Wi‑Fi local opcional<br/>API HTTPS con Bearer"| AP
+    AP --- S3
+    PHONE <-->|"Internet opcional<br/>sesión y sincronización"| CLOUD
+    CLOUD <-->|"datos autorizados · RLS"| CARE
+    S3 -.->|"detección de caída y alerta<br/>funciona sin Internet"| LCD
+
+    classDef phone fill:#123047,stroke:#2DD4BF,color:#F8FBFF,stroke-width:2px;
+    classDef device fill:#193B56,stroke:#60A5FA,color:#F8FBFF,stroke-width:2px;
+    classDef sensor fill:#FFF4E5,stroke:#F59E0B,color:#402A00;
+    classDef cloud fill:#E8F5F2,stroke:#0F766E,color:#123047,stroke-width:2px;
+    classDef optional fill:#EEF2FF,stroke:#6366F1,color:#1E1B4B;
+    class PHONE,UNO,CARE phone;
+    class S3,LCD device;
+    class SENS,AUDIO sensor;
+    class AP optional;
+    class CLOUD cloud;

@@ -1,0 +1,32 @@
+name: Materializar proyecto completo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - axtarget-care-complete-source.zip
+
+permissions:
+  contents: write
+
+jobs:
+  materializar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+      - name: Extraer fuente completa
+        run: |
+          rm -rf /tmp/axtarget-source
+          mkdir -p /tmp/axtarget-source
+          unzip -q axtarget-care-complete-source.zip -d /tmp/axtarget-source
+          cp -a /tmp/axtarget-source/. .
+          rm -f axtarget-care-complete-source.zip
+      - name: Publicar carpetas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Materializar proyecto completo"
+          git push
